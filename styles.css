@@ -25,7 +25,15 @@ small{color:#666;font-size:12px}
  #product h1,#product h1+p,h2,[data-name="CTA"]{width:100%;max-width:100%}
  h1,h2{font-size:32px;letter-spacing:-1px}
  [data-name="Визуал"]{width:600px;height:460px;zoom:var(--hero-scale,.59)}
- [data-name="Fan carousel"]{zoom:.31;width:1120px;align-self:center}
+ [data-name="Fan carousel"]{zoom:calc(var(--hero-scale,.59) * .75);width:1120px;align-self:center}
+ #how [data-name="Изображение"] > div{width:100%}
+ #examples{background:radial-gradient(ellipse closest-side,#fff 45%,transparent 100%)}
+ #examples > .hero-fade{display:none}
+ /* Keep the five cards inside the central 800px of the scaled fan. */
+ #examples .fan-slot:nth-child(1){margin-left:160px}
+ #examples .fan-slot:nth-child(2){margin-left:-160px}
+ #examples .fan-slot:nth-child(3){margin-left:85px}
+ #examples .fan-slot:nth-child(4){margin-left:-85px}
  [data-name="CTA"],[data-name="Statement"],[data-name="Карточки"],[data-name="Values"],[data-name="Plans"],[data-name="Split"],[data-name="Lead card"]{flex-direction:column;height:auto;gap:20px}
  [data-name="CTA"] a,[data-name="Карточки"]>div,[data-name="Values"]>div,[data-name="Split"]>div,[data-name="Statement"]>div:last-child,[data-name="Lead card"]>div:not(.absolute),form{width:100%;flex:auto}
  [data-name="CTA"]{gap:8px}
@@ -96,7 +104,7 @@ small{color:#666;font-size:12px}
   .shopping-card{left:282px;top:310px}
   .groceries{left:485px;top:242px}
 }
-@media(max-width:760px){.hero-fade{top:auto;bottom:-115px;left:0;width:100%;pointer-events:none}}
+@media(max-width:760px){#product .hero-fade{top:auto;bottom:-115px;left:0;width:100%;pointer-events:none}}
 
 /* Keep rotated card text out of the filter compositing layer. */
 :is(.reading-card,.shopping-card) [data-name^="Виджет"] {
