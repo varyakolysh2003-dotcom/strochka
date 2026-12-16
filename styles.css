@@ -1,0 +1,143 @@
+@font-face{font-family:Onest;src:url(public/fonts/onest-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Onest;src:url(public/fonts/onest-cyrillic-wght-normal.woff2);font-weight:100 900;unicode-range:U+0400-052F}
+html{font-family:Onest,sans-serif;background:#eeeef0;color:#121214}
+body>div{max-width:1200px;margin:auto;overflow:clip}
+body{background:linear-gradient(#eeeef0 69%,white)}
+a,summary,button{cursor:pointer}
+a:hover,button:hover{filter:brightness(1.12);opacity:.85}
+details{display:block}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:10px}
+input:not([type=checkbox]){background:#f6f6f7;border-radius:14px;padding:0 16px;height:52px;width:100%}
+small{color:#666;font-size:12px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-width:760px){
+ body>div{max-width:520px}
+ #top{padding:12px;gap:6px}
+ #top>a{width:auto;height:42px;padding:10px}
+ #top p{font-size:13px}
+ [data-name="Ссылки"]{overflow:auto;gap:0;padding:4px}
+ [data-name="Ссылки"] a{padding:8px}
+ section,footer{padding:64px 14px 0;gap:26px}
+ #product{padding:0 10px}
+ [data-name="Hero card"]{padding:32px 14px 0;border-radius:36px;gap:22px}
+ #product h1,#product h1+p,h2,[data-name="CTA"]{width:100%;max-width:100%}
+ h1,h2{font-size:32px;letter-spacing:-1px}
+ [data-name="Визуал"]{width:600px;height:460px;zoom:var(--hero-scale,.59)}
+ [data-name="Fan carousel"]{zoom:.31;width:1120px;align-self:center}
+ [data-name="CTA"],[data-name="Statement"],[data-name="Карточки"],[data-name="Values"],[data-name="Plans"],[data-name="Split"],[data-name="Lead card"]{flex-direction:column;height:auto;gap:20px}
+ [data-name="CTA"] a,[data-name="Карточки"]>div,[data-name="Values"]>div,[data-name="Split"]>div,[data-name="Statement"]>div:last-child,[data-name="Lead card"]>div:not(.absolute),form{width:100%;flex:auto}
+ [data-name="CTA"]{gap:8px}
+ #how h2{font-size:26px}
+ [data-name^="underline"]{display:none}
+ [data-name="Pricing Card"],[data-name="Lead card"],form{width:100%;padding:18px;border-radius:26px}
+ [data-name="Возможности"] p,form p{white-space:normal;flex-shrink:1}
+ [data-name="Frame"]{flex-wrap:wrap;gap:20px}
+ footer{padding-bottom:36px}
+}
+@media(max-width:760px){
+ #top{flex-direction:column}
+ #top [data-name="Ссылки"]{width:100%;justify-content:space-between}
+ #top [data-name="Ссылки"] a{padding:8px 4px}
+ #top p{font-size:12px}
+ #top>a{display:none}
+ #how h2 span{font-size:26px}
+ [data-name="Бренд"]{flex:none;width:100%}
+}
+@media(max-width:760px){[data-name="Value Column"]{height:auto;min-height:228px}}
+
+/* Keep each sticker and its outline in the same coordinate system. */
+.sticker{position:absolute;pointer-events:none}
+.books{left:63px;top:-1px;width:122.705px;height:122.705px;--angle:-12.96deg;--side:102.356px}
+.groceries{left:823px;top:65px;width:109.587px;height:109.587px;--angle:5.79deg;--side:100.002px}
+.sticker>div>div{width:100%;height:100%;rotate:var(--angle);mask-position:center}
+.sticker img{width:var(--side);height:var(--side);margin:auto}
+
+@media (prefers-reduced-motion: no-preference) {
+  a, button, summary, input, [data-name="Use case card"],
+  [data-name^="Step "] img,
+  [data-name="Pricing Card"], [data-name="Знак"] {
+    transition: scale .38s cubic-bezier(.2,.8,.2,1), translate .4s ease,
+      rotate .38s ease, opacity .2s, filter .2s, color .25s,
+      box-shadow .3s, background-color .25s;
+  }
+  a:active, button:active { scale: .97 }
+  input:not([type=checkbox]):focus {
+    outline: none;
+    box-shadow: 0 0 0 3px #4d8bff42;
+    background-color: #f0f5ff;
+  }
+  @supports selector(details::details-content) {
+    details { interpolate-size: allow-keywords }
+    details::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition: block-size .34s ease, opacity .27s ease, content-visibility .34s allow-discrete;
+    }
+    details[open]::details-content { block-size: auto; opacity: 1 }
+    details[open] summary { margin-bottom: 0 }
+    details > p { padding-top: 10px }
+  }
+  @media (hover:hover) and (pointer:fine) {
+    [data-name="Ссылки"] a:hover { background-color: white }
+    [data-name="Логотип"]:hover [data-name="Знак"] { rotate: -9deg }
+    [data-name^="Step "]:hover img { scale: 1.045 }
+    [data-name="Pricing Card"]:hover { box-shadow: inset 0 0 0 2px #5e84ff70 }
+    summary:hover, footer a:hover { color: #4d8bff }
+  }
+}
+
+@media(max-width:760px){
+  [data-name^="Phone ·"]{left:50%;translate:-50% 0;zoom:1.24}
+  .reading-card{left:34px;top:80px}
+  .books{left:4px;top:9px}
+  .shopping-card{left:282px;top:310px}
+  .groceries{left:485px;top:242px}
+}
+@media(max-width:760px){.hero-fade{top:auto;bottom:-115px;left:0;width:100%;pointer-events:none}}
+
+/* Keep rotated card text out of the filter compositing layer. */
+:is(.reading-card,.shopping-card) [data-name^="Виджет"] {
+  filter:none;
+  box-shadow:0 24px 56px #12121424,0 4px 12px #1212140f;
+}
+:is(.reading-card,.shopping-card) p.whitespace-nowrap {
+  position:static;
+  width:auto;
+  line-height:20px;
+}
+
+[data-name="Fan carousel"] { isolation:isolate }
+.fan-slot { position:absolute }
+.fan-slot > div { top:0; left:0; pointer-events:none }
+.fan-slot > button {
+  position:absolute; inset:0; width:100%; height:100%;
+  border-radius:26px; background:transparent; scale:1;
+}
+.fan-slot > button:focus-visible { outline:4px solid #4d8bff; outline-offset:4px }
+.fan-slot > button { z-index:10 }
+@media (prefers-reduced-motion:reduce) {
+  .fan-slot.in-front > div { z-index:6 !important }
+}
+.fan-slot > div { transition:none }
+
+.fan-slot [data-name="Use case card"]::after {
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:inherit;
+  background:white;
+  opacity:var(--back-opacity,0);
+  pointer-events:none;
+  z-index:1;
+}
+.plus-price canvas {
+  width:240px;
+  max-width:100%;
+  height:48px;
+  mask-image:linear-gradient(to right,transparent,#000 10% 90%,transparent),
+             linear-gradient(to bottom,transparent,#000 27% 73%,transparent);
+  mask-composite:intersect;
+}
