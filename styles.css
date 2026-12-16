@@ -149,3 +149,59 @@ small{color:#666;font-size:12px}
              linear-gradient(to bottom,transparent,#000 27% 73%,transparent);
   mask-composite:intersect;
 }
+/* Landing 873:11370 */
+[data-name="tui-button"] p,.section-button,.demo-button {
+  font:600 16px/19px -apple-system,BlinkMacSystemFont,Onest,sans-serif;
+  letter-spacing:-.41px;
+}
+.section-button,.demo-button {
+  display:flex; align-items:center; justify-content:center;
+  border-radius:20px; max-width:100%; flex:none;
+}
+.section-button {
+  background:linear-gradient(to top,#28282e 59.099%,#979798 194.64%);
+  color:white; border:2px solid black; height:55px; width:293px;
+}
+#faq .section-button {width:219px}
+.faq-contact {font-size:17px;line-height:26px;color:#77777f}
+.demo-button {background:#f0f0f0;color:#5e84ff;font-size:17px;height:56px;width:270px}
+[data-name="CTA"] [data-name="tui-button"],form button {height:55px}
+.plus-price canvas {display:none}
+.plus-price {filter:blur(13.5px);height:48px}
+.plus-price span {font:800 48px/1 Onest,sans-serif;color:white;letter-spacing:-1.44px}
+form small:empty {display:none}
+input:not([type=checkbox]) {font:500 17px/1.4 Onest,sans-serif}
+input::placeholder {color:#a9a9b0}
+input[type=checkbox] {appearance:none;flex:none;width:24px;height:24px;border-radius:7px;background:#f6f6f7;cursor:pointer}
+input[type=checkbox]:checked {background:#4d8bff;color:white;text-align:center}
+input[type=checkbox]:checked::after {content:"✓"}
+.footer-column {display:flex;flex-direction:column;gap:10px;font-size:17px;line-height:26px;white-space:nowrap}
+.footer-column p {font:500 13px/16px Onest,sans-serif;color:#a9a9b0}
+@media(min-width:761px){
+  [data-name="Chip"] p {line-height:19px}
+  #access [data-name="Chip"] p,form label[data-name="Input"] p,footer [data-name="Frame"] > div > p {line-height:16px}
+  #product h1 {line-height:54px}
+  #product [data-name="Chip"] {width:164px;justify-content:center}
+  #how [data-name="Chip"] {width:113px}
+  #how [data-name="Текст"] p:first-child {line-height:20px}
+  #how [data-name="Текст"] p:last-child, #plans [data-name="Возможности"] p,footer a {line-height:26px}
+  #examples h2 span,#access h2 {line-height:56px}
+  #plans h2,#values h2,#faq h2 {line-height:53px}
+  details[open] summary {margin-bottom:12px}
+  details > p {line-height:26px}
+}
+@media(max-width:760px){
+  .demo-button,.section-button,#faq .section-button {width:100%}
+  #values [data-name="Values"] > div {height:auto}
+  #values [data-name="Value Column"] {min-height:0;padding:12px 0}
+}
+@media(min-width:761px) {
+  #top [data-name="Ссылки"] {display:grid;grid-template-columns:90px 123px 92px 85px 93px}
+  #top [data-name="Ссылки"] a {justify-content:center;line-height:20px;height:36px}
+  #examples [data-name="Chip"] {width:287px}
+  #faq [data-name="Chip"] {width:178px}
+  footer [data-name="Frame"] {display:grid;grid-template-columns:1fr 108px 145px 127px}
+  footer [data-name^="Колонка"] {overflow:visible}
+  .books {top:4px}
+  .groceries {top:66px}
+}
