@@ -1,3 +1,23 @@
+function loadIllustrations() {
+  const images = document.querySelectorAll('img[data-src]')
+  function load(image) {
+    image.src = image.dataset.src
+    delete image.dataset.src
+  }
+  if (!window.IntersectionObserver) {
+    images.forEach(load)
+    return
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      observer.unobserve(entry.target)
+      load(entry.target)
+    }
+  }, {rootMargin: '360px 0px'})
+  images.forEach(image => observer.observe(image))
+}
+
 const page = document.querySelector('body > div')
 function resize() {
   const width = document.documentElement.clientWidth
@@ -7,6 +27,7 @@ function resize() {
 }
 resize()
 window.addEventListener('resize',resize)
+loadIllustrations()
 for (const item of document.querySelectorAll('details')) {
   item.ontoggle = () => item.querySelector('summary p:last-child').textContent = item.open ? '−' : '+'
 }
