@@ -148,6 +148,9 @@ for (const card of [...fan.children]) {
   const dx = Math.max(half, Math.min(fan.offsetWidth - half, centerX)) - centerX
   const dy = activeCenterY - centerY
   const ratio = card === mainSlot ? 1 : mainWidth / width
+  const face = slot.querySelector('[data-format]')
+  face.style.setProperty('--format-size', (32 / ratio) + 'px')
+  control.setAttribute('aria-description', face.dataset.format)
   const frame = (angle, progress, zIndex) => ({
     offset: progress, zIndex, '--back-opacity': zIndex === 6 ? '1' : '0',
     transform: `translate(${dx * progress}px, ${dy * progress}px) perspective(1400px) rotateY(${angle}deg) scale(${1 + (ratio - 1) * progress})`
