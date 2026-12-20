@@ -131,8 +131,8 @@ small{color:#666;font-size:12px}
 }
 .fan-slot > div { transition:none }
 
-.fan-slot [data-name="Use case card"]::after {
-  content:attr(data-format);
+.card-back {
+  --format-size:32px;
   display:grid;
   place-items:center;
   text-align:center;
@@ -162,7 +162,6 @@ small{color:#666;font-size:12px}
 <<<<<<< HEAD
 
 html { -webkit-text-size-adjust:100%; text-size-adjust:100% }
-img[data-src] { visibility:hidden }
 #top > a p, [data-name="tui-button"] p, #plans a p {
   font-size:17px;
   font-weight:600;
