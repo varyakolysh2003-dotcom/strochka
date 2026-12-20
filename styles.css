@@ -132,7 +132,17 @@ small{color:#666;font-size:12px}
 .fan-slot > div { transition:none }
 
 .fan-slot [data-name="Use case card"]::after {
-  content:"";
+  content:attr(data-format);
+  display:grid;
+  place-items:center;
+  text-align:center;
+  text-wrap:balance;
+  padding:8%;
+  color:#121214;
+  font-size:var(--format-size);
+  font-weight:600;
+  line-height:1.18;
+  letter-spacing:-.025em;
   position:absolute;
   inset:-1px;
   border-radius:inherit;
