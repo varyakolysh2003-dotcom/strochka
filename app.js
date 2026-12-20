@@ -18,11 +18,11 @@ form.onsubmit = async event => {
   const button = form.querySelector('button')
   const data = new URLSearchParams(new FormData(form))
   if (!data.get('name').trim()) {
-    status.textContent = 'Введите имя.'
+    status.textContent = 'Введите имя'
     return
   }
   if (!endpoint) {
-    status.textContent = 'Приём заявок пока не открыт.'
+    status.textContent = 'Приём заявок пока не открыт'
     return
   }
   if (button.disabled) return
@@ -31,10 +31,10 @@ form.onsubmit = async event => {
   try {
     const response = await fetch(endpoint, {method:'POST', body:data, credentials:'omit', signal:AbortSignal.timeout(25000)})
     if (!response.ok || !(await response.json()).ok) throw Error()
-    status.textContent = 'Спасибо! Заявка принята.'
+    status.textContent = 'Спасибо! Заявка принята'
     form.reset()
   } catch {
-    status.textContent = 'Не удалось подтвердить отправку. Попробуйте ещё раз.'
+    status.textContent = 'Не удалось подтвердить отправку. Попробуйте ещё раз'
   } finally {
     button.disabled = false
   }
