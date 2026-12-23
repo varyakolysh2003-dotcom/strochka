@@ -11,34 +11,19 @@ for (const item of document.querySelectorAll('details')) {
   item.ontoggle = () => item.querySelector('summary p:last-child').textContent = item.open ? '−' : '+'
 }
 const form = document.querySelector('form')
-const endpoint = ''
-form.onsubmit = async event => {
-  event.preventDefault()
-  const status = form.querySelector('small')
-  const button = form.querySelector('button')
-  const data = new URLSearchParams(new FormData(form))
-  if (!data.get('name').trim()) {
-    status.textContent = 'Введите имя'
+form.addEventListener('submit', event => {
+  const name = form.elements['entry.2002678785']
+  name.value = name.value.trim()
+  if (!name.value) {
+    event.preventDefault()
+    name.reportValidity()
     return
   }
-  if (!endpoint) {
-    status.textContent = 'Приём заявок пока не открыт'
-    return
-  }
-  if (button.disabled) return
-  button.disabled = true
-  status.textContent = 'Отправляем заявку…'
-  try {
-    const response = await fetch(endpoint, {method:'POST', body:data, credentials:'omit', signal:AbortSignal.timeout(25000)})
-    if (!response.ok || !(await response.json()).ok) throw Error()
-    status.textContent = 'Спасибо! Заявка принята'
-    form.reset()
-  } catch {
-    status.textContent = 'Не удалось подтвердить отправку. Попробуйте ещё раз'
-  } finally {
-    button.disabled = false
-  }
-}
+  form.querySelector('small').textContent = 'Отправляем заявку…'
+})
+window.addEventListener('pageshow', () => {
+  form.querySelector('small').textContent = ''
+})
 
 // Animate each block once. Without motion support the entire page stays visible.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
