@@ -11,18 +11,36 @@ for (const item of document.querySelectorAll('details')) {
   item.ontoggle = () => item.querySelector('summary p:last-child').textContent = item.open ? '−' : '+'
 }
 const form = document.querySelector('form')
-form.addEventListener('submit', event => {
+const submitButton = form.querySelector('button')
+const submitStatus = form.querySelector('[role="status"]')
+form.addEventListener('submit', async event => {
+  event.preventDefault()
   const name = form.elements['entry.2002678785']
   name.value = name.value.trim()
   if (!name.value) {
-    event.preventDefault()
     name.reportValidity()
     return
   }
-  form.querySelector('small').textContent = 'Отправляем заявку…'
-})
-window.addEventListener('pageshow', () => {
-  form.querySelector('small').textContent = ''
+  if (submitButton.disabled) return
+  submitButton.disabled = true
+  submitStatus.textContent = 'Отправляем заявку…'
+  try {
+    await fetch(form.action, {
+      method: 'POST',
+      mode: 'no-cors',
+      credentials: 'omit',
+      body: new URLSearchParams(new FormData(form)),
+      signal: AbortSignal.timeout(25000)
+    })
+    form.reset()
+    submitStatus.textContent = 'Спасибо! Заявка отправлена'
+    submitStatus.classList.add('form-success')
+  } catch {
+    submitStatus.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз'
+    submitStatus.classList.remove('form-success')
+  } finally {
+    submitButton.disabled = false
+  }
 })
 
 // Animate each block once. Without motion support the entire page stays visible.
